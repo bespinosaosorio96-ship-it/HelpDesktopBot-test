@@ -1,0 +1,1861 @@
+{
+  "name": "HelpDeskBot - Workflow Básico",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "90d7b730-35ec-4d94-9ec2-fb8dc2a0d4e4",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -8384,
+        800
+      ],
+      "webhookId": "45ca83dd-dd5d-4200-b1ae-241212c3ff7d",
+      "credentials": {
+        "telegramApi": {
+          "id": "qr7KdCAttNQERJF4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 405211099,
+          "mode": "list",
+          "cachedResultName": "LOGS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=405211099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now }}",
+            "telegram_user": "={{ $json.result.chat.id }}",
+            "pantalla": "menu_principal",
+            "opcion": "={{ $('Telegram Trigger').item.json.message.text }}",
+            "resultado": "mostrar_menu_principal"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pantalla",
+              "displayName": "pantalla",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opcion",
+              "displayName": "opcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "13ca01fe-5fe7-46fe-9d9e-71744ada788c",
+      "name": "Log Menu Principal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8160,
+        800
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Vamos a crear una solicitud.\n\nSelecciona el tipo:\n1. Soporte técnico\n2. Solicitud administrativa\n3. Consulta general\n9. Cancelar",
+        "additionalFields": {}
+      },
+      "id": "f9de6880-6fa8-44b4-b97c-6bb3cea64d6c",
+      "name": "Msg Tipo Solicitud",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        304
+      ],
+      "webhookId": "3323b79b-9082-4065-a804-0e12bfa5292c",
+      "credentials": {
+        "telegramApi": {
+          "id": "qr7KdCAttNQERJF4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1350821840,
+          "mode": "list",
+          "cachedResultName": "SESIONES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=1350821840"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_user": "={{ $json.result.from.id }}",
+            "pantalla_actual": "={{ $('Log Menu Principal').item.json.pantalla }}",
+            "tipo_temp": "=''",
+            "prioridad_temp": "''",
+            "descripcion_temp": "''",
+            "ticket_temp": "''",
+            "updated_at": "={{ $('Log Menu Principal').item.json.timestamp }}"
+          },
+          "matchingColumns": [
+            "telegram_user"
+          ],
+          "schema": [
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pantalla_actual",
+              "displayName": "pantalla_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_temp",
+              "displayName": "tipo_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad_temp",
+              "displayName": "prioridad_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion_temp",
+              "displayName": "descripcion_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ticket_temp",
+              "displayName": "ticket_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "a4be4e7e-cc53-4068-8f45-32fb25798f8f",
+      "name": "Update Sesion Pantalla Tipo",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7488,
+        304
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1350821840,
+          "mode": "list",
+          "cachedResultName": "SESIONES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=1350821840"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "pantalla_actual": "={{ $json.pantalla_actual }}",
+            "telegram_user": "={{ $json.telegram_user }}",
+            "tipo_temp": "={{ $json.tipo_temp }}",
+            "prioridad_temp": "={{ $('Update Sesion Pantalla Tipo').item.json.prioridad_temp }}",
+            "descripcion_temp": "={{ $('Update Sesion Pantalla Tipo').item.json.descripcion_temp }}",
+            "ticket_temp": "={{ $('Update Sesion Pantalla Tipo').item.json.ticket_temp }}",
+            "updated_at": "={{ $('Update Sesion Pantalla Tipo').item.json.updated_at }}"
+          },
+          "matchingColumns": [
+            "telegram_user"
+          ],
+          "schema": [
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pantalla_actual",
+              "displayName": "pantalla_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tipo_temp",
+              "displayName": "tipo_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prioridad_temp",
+              "displayName": "prioridad_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descripcion_temp",
+              "displayName": "descripcion_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ticket_temp",
+              "displayName": "ticket_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7a711f16-eb46-40e7-abc9-7ccd34a8b486",
+      "name": "Update Sesion Tipo",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7040,
+        16
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Selecciona la prioridad:\n1. Alta\n2. Media\n3. Baja\n9. Cancelar",
+        "additionalFields": {}
+      },
+      "id": "1cfd7d0e-27eb-4be6-82fa-e6aa9eb44bd9",
+      "name": "Msg Prioridad",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        16
+      ],
+      "webhookId": "116a0134-ad39-4567-b226-08a3a14d4424",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1350821840,
+          "mode": "list",
+          "cachedResultName": "SESIONES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=1350821840"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_user": "={{ $json.message.from.id }}",
+            "prioridad_temp": "={{ $json.message.text == '1' ? 'Alta' : $json.message.text == '2' ? 'Media' : 'Baja' }}",
+            "pantalla_actual": "crear_descripcion",
+            "updated_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "telegram_user"
+          ],
+          "schema": [
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pantalla_actual",
+              "displayName": "pantalla_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_temp",
+              "displayName": "tipo_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prioridad_temp",
+              "displayName": "prioridad_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion_temp",
+              "displayName": "descripcion_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ticket_temp",
+              "displayName": "ticket_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "dbcff78c-2152-417a-ac5a-4a808169148c",
+      "name": "Update Sesion Prioridad",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7040,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id || $json.message.chat.id }}",
+        "text": "Por favor escribe una breve descripción de tu solicitud.\n\nEscribe 9 para cancelar.",
+        "additionalFields": {}
+      },
+      "id": "3bf7fc35-4016-4243-b717-9c2dc2172148",
+      "name": "Msg Descripcion",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        400
+      ],
+      "webhookId": "822d45e0-a09f-4ef4-b411-c50e0a3963b0",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1350821840,
+          "mode": "list",
+          "cachedResultName": "SESIONES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=1350821840"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "telegram_user"
+          ],
+          "schema": [
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pantalla_actual",
+              "displayName": "pantalla_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tipo_temp",
+              "displayName": "tipo_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prioridad_temp",
+              "displayName": "prioridad_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descripcion_temp",
+              "displayName": "descripcion_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ticket_temp",
+              "displayName": "ticket_temp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "00b63965-6cd6-4638-901e-c28af7ea1928",
+      "name": "Update Sesion Descripcion",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7040,
+        208
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id || $json.message.chat.id }}",
+        "text": "Vas a crear la siguiente solicitud:\n\nTipo: ={{ $json.tipo_temp }}\nPrioridad: ={{ $json.prioridad_temp }}\nDescripción: ={{ $json.descripcion_temp }}\n\n¿Confirmas?\n1. Sí, crear solicitud\n2. No, cancelar",
+        "additionalFields": {}
+      },
+      "id": "79eac056-49ae-488d-b9ad-1f19ad1aa12d",
+      "name": "Send Confirmacion",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -6816,
+        208
+      ],
+      "webhookId": "5c9dc2df-1039-4c63-84eb-0f6f42c941ec",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "SOLICITUDES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_ticket",
+              "displayName": "id_ticket",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo",
+              "displayName": "tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "creado_por",
+              "displayName": "creado_por",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_creacion",
+              "displayName": "fecha_creacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "a6bffaf3-e5eb-4660-b8ae-a633c9115e66",
+      "name": "Crear Ticket",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7040,
+        592
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id || $json.message.chat.id }}",
+        "text": "Tu ticket fue creado con éxito y se encuentra en estado Abierto.",
+        "additionalFields": {}
+      },
+      "id": "5f1bf834-824c-4d20-80c9-926eeaccadb5",
+      "name": "Send Ticket Creado",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -6592,
+        592
+      ],
+      "webhookId": "58a4a316-0869-4e7a-a814-84841bb82bb2",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 405211099,
+          "mode": "list",
+          "cachedResultName": "LOGS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=405211099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now }}",
+            "telegram_user": "={{ $json.telegram_user || $json.message.from.id }}",
+            "pantalla": "crear_solicitud",
+            "opcion": "crear_ticket",
+            "resultado": "ticket_creado"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pantalla",
+              "displayName": "pantalla",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opcion",
+              "displayName": "opcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "70020406-c0e9-48fc-8206-afa55767628a",
+      "name": "Log Ticket Creado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -6816,
+        592
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Aquí tienes ayuda:\n\n- Para crear una solicitud escribe: 1\n- Para consultar el estado de un ticket escribe: 2\n- Para ver tus solicitudes escribe: 3\n- Para reportes escribe: 4\n- Para configuración escribe: 5\n\nEscribe el número de opción que desees.",
+        "additionalFields": {}
+      },
+      "id": "e09702d9-57e6-469e-ae87-c0f0de6d7e95",
+      "name": "Send Help",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        112
+      ],
+      "webhookId": "4c02a591-c793-48e5-944a-3cc9a6e991d3",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Por favor escribe el ID del ticket que quieres consultar.\nEscribe 9 para cancelar.",
+        "additionalFields": {}
+      },
+      "id": "45d3866b-d665-4153-a4d3-e9c8559a711b",
+      "name": "Ask Ticket ID",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        1184
+      ],
+      "webhookId": "aa4d378a-c87d-4bd7-be91-ab933eb081d7",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 405211099,
+          "mode": "list",
+          "cachedResultName": "LOGS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=405211099"
+        },
+        "options": {}
+      },
+      "id": "c87ba4b6-e9cf-4be8-bb0c-0941f09ddfa5",
+      "name": "Buscar Ticket",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7488,
+        1184
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const tickets = items;\nif (!tickets || tickets.length === 0) {\n  return [{ json: { message: 'No se encontró ningún ticket con ese ID. Verifica e intenta nuevamente.' } }];\n}\nconst ticket = tickets[0].json;\nconst message = `Ticket: ${ticket.id_ticket || ''}\nTipo: ${ticket.tipo || ''}\nPrioridad: ${ticket.prioridad || ''}\nEstado: ${ticket.estado || ''}\nDescripción: ${ticket.descripcion || ''}\nCreado por: ${ticket.creado_por || ''}\nFecha creación: ${ticket.fecha_creacion || ''}`;\nreturn [{ json: { message } }];"
+      },
+      "id": "146efd2a-4b73-4547-ba94-83e9c00986c4",
+      "name": "Format Ticket Status",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -7264,
+        1184
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "37d5b27b-7938-46d2-a919-f61b041c27f8",
+      "name": "Send Ticket Status",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7040,
+        1184
+      ],
+      "webhookId": "a7fa356e-61cc-480e-a6c4-a559d89e116e",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "documentId": "YOUR_SPREADSHEET_ID"
+      },
+      "id": "b6ddccb8-2f59-44a5-b5e7-7e1b872403d2",
+      "name": "Get Mis Solicitudes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7712,
+        608
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const tickets = items;\nif (!tickets || tickets.length === 0) {\n  return [{ json: { message: 'No tienes solicitudes registradas.' } }];\n}\nconst lines = tickets.map((item) => {\n  const t = item.json;\n  return `• ${t.id_ticket || ''} | ${t.tipo || ''} | ${t.prioridad || ''} | ${t.estado || ''}`;\n});\nconst message = `Tus solicitudes:\n${lines.join('\n')}`;\nreturn [{ json: { message } }];"
+      },
+      "id": "fb876467-1faa-431e-89c7-6fd375c3f707",
+      "name": "Format Mis Solicitudes",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -7488,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "061c42be-d361-4387-8d6d-646f7502c918",
+      "name": "Send Mis Solicitudes",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7264,
+        608
+      ],
+      "webhookId": "cf61fe6e-474f-40f0-9faf-d471c2d4a58d",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "En este momento los reportes están en proceso de desarrollo. Pronto podrás ver estadísticas de tickets.",
+        "additionalFields": {}
+      },
+      "id": "4d95dcad-37f4-49a9-8886-f4eeb8dea48f",
+      "name": "Send Reportes",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        800
+      ],
+      "webhookId": "9620b335-2e60-4922-b748-482a0f471e08",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "La configuración se encuentra en desarrollo. Si necesitas ajustes, contacta al equipo de soporte.",
+        "additionalFields": {}
+      },
+      "id": "da774274-7361-4d4e-a7e6-b3d2bc5a354b",
+      "name": "Send Configuracion",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        1376
+      ],
+      "webhookId": "7993d952-b07b-42f8-91b4-69cf11e1e83a",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Operación cancelada. Escribe cualquier número para volver al menú principal.",
+        "additionalFields": {}
+      },
+      "id": "3f1de797-b83a-4f02-8a6b-b2e4cd9f5f51",
+      "name": "Send Cancelado",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7712,
+        992
+      ],
+      "webhookId": "ff1c6ce8-780a-4239-aa38-bbb65f1fa39d",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "ayuda",
+                    "rightValue": "0",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "865d4c03-3192-4951-b573-6d23ee68fcf1"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c31bace8-c7e5-4150-b936-834588a5f282",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "=1 ",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9b7ffbfe-3890-4b65-80c5-629b109da0d2",
+                    "leftValue": "consultar_solicitud",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "574dbfc1-84da-428e-bb48-f8eb5f55036c",
+                    "leftValue": "mis_solicitudes",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1cc01cdf-9cbf-4cae-bd06-7b6644efd4ad",
+                    "leftValue": "reportes",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f07189c5-0608-46a7-87fb-534ea19bc087",
+                    "leftValue": "configuracion",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "36717b3c-d671-41a7-a160-c03f9395c60e",
+                    "leftValue": "cancelado",
+                    "rightValue": "9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -7936,
+        720
+      ],
+      "id": "4a7958f1-3674-4084-b67e-11c494d4d1ac",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.pantalla_actual }}",
+                    "rightValue": "menu_principal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "1d913cb1-1ced-4b81-9863-99d740c73161"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "425bb0a1-bd21-4a41-ad46-e1ce080f0c9c",
+                    "leftValue": "={{ $json.pantalla_actual }}",
+                    "rightValue": "crear_solicitud",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "16b2c224-a44e-43d9-adae-a62604390c8b",
+                    "leftValue": "={{ $json.pantalla_actual }}",
+                    "rightValue": "crear_prioridad",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2028c264-3dc3-4e53-88af-2b6e0aa3192c",
+                    "leftValue": "={{ $json.pantalla_actual }}",
+                    "rightValue": "crear_descripcion",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -7264,
+        272
+      ],
+      "id": "e44a5ade-338c-4e39-80ca-27e152c55c1d",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        -7488,
+        800
+      ],
+      "id": "440949c8-dc7a-464b-93fe-045543a09156",
+      "name": "Summarize"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc",
+          "mode": "list",
+          "cachedResultName": "HelpDeskBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 405211099,
+          "mode": "list",
+          "cachedResultName": "LOGS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cUunrhfiZQ-nRZzorQ3S2KUGFe2_gh7KWfHaCbi0ghc/edit#gid=405211099"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now }}",
+            "telegram_user": "={{ $json.telegram_user || $json.message.from.id }}",
+            "pantalla": "crear_solicitud",
+            "opcion": "crear_ticket",
+            "resultado": "ticket_creado"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pantalla",
+              "displayName": "pantalla",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opcion",
+              "displayName": "opcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resultado",
+              "displayName": "resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "dacb3ca6-e442-4813-a885-ca4e5325e095",
+      "name": "Log Ticket Creado1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -7264,
+        800
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lVK4q1sG9qXrTWB8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id || $json.message.chat.id }}",
+        "text": "Tu ticket fue creado con éxito y se encuentra en estado Abierto.",
+        "additionalFields": {}
+      },
+      "id": "3c475396-9058-4b8e-92e3-72ba90d32391",
+      "name": "send reportes",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -7040,
+        800
+      ],
+      "webhookId": "58a4a316-0869-4e7a-a814-84841bb82bb2",
+      "credentials": {
+        "telegramApi": {
+          "id": "YjtRr0yS0i2JFGf0",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Log Menu Principal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Menu Principal": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Msg Tipo Solicitud": {
+      "main": [
+        [
+          {
+            "node": "Update Sesion Pantalla Tipo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sesion Pantalla Tipo": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sesion Tipo": {
+      "main": [
+        [
+          {
+            "node": "Msg Prioridad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Msg Prioridad": {
+      "main": [
+        []
+      ]
+    },
+    "Update Sesion Prioridad": {
+      "main": [
+        [
+          {
+            "node": "Msg Descripcion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Msg Descripcion": {
+      "main": [
+        []
+      ]
+    },
+    "Update Sesion Descripcion": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Confirmacion": {
+      "main": [
+        []
+      ]
+    },
+    "Crear Ticket": {
+      "main": [
+        [
+          {
+            "node": "Log Ticket Creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Ticket Creado": {
+      "main": [
+        [
+          {
+            "node": "Send Ticket Creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Ticket ID": {
+      "main": [
+        [
+          {
+            "node": "Buscar Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Ticket": {
+      "main": [
+        [
+          {
+            "node": "Format Ticket Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Ticket Status": {
+      "main": [
+        [
+          {
+            "node": "Send Ticket Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Mis Solicitudes": {
+      "main": [
+        [
+          {
+            "node": "Format Mis Solicitudes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Mis Solicitudes": {
+      "main": [
+        [
+          {
+            "node": "Send Mis Solicitudes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send Help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Msg Tipo Solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask Ticket ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Mis Solicitudes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reportes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Configuracion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Cancelado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Update Sesion Tipo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crear Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Sesion Prioridad",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Sesion Descripcion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Cancelado": {
+      "main": [
+        []
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "Log Ticket Creado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Ticket Creado1": {
+      "main": [
+        [
+          {
+            "node": "send reportes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reportes": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3c4095e7-9154-4b8c-ab02-13ed55d9e3d2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85b1791d1fb892181088b0c226c532108efeebd2b6f5dff920e5071827237e23"
+  },
+  "id": "ofeqsQ9XdApnce0q",
+  "tags": []
+}
